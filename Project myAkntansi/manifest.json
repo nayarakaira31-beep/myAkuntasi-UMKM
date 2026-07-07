@@ -1,0 +1,32 @@
+{
+  "name": "myAkuntasi UMKM",
+  "short_name": "myAkuntasi",
+  "description": "Sistem akuntansi digital profesional untuk UMKM Indonesia",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#09216C",
+  "theme_color": "#09216C",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='32' fill='%2309216C'/><text y='120' x='96' text-anchor='middle' font-size='100' font-family='sans-serif'>📊</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["finance", "business", "productivity"],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "url": "/#dashboard",
+      "description": "Lihat ringkasan keuangan"
+    },
+    {
+      "name": "Kasir",
+      "url": "/#pos",
+      "description": "Buka kasir POS"
+    }
+  ]
+}

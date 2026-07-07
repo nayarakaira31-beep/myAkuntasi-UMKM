@@ -1,0 +1,14 @@
+{
+  "name": "myakuntasi-umkm",
+  "private": true,
+  "version": "2.1.0",
+  "description": "Sistem Akuntansi Digital UMKM — Kasir & Barcode Scanner",
+  "scripts": {
+    "dev": "vite --host --open",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

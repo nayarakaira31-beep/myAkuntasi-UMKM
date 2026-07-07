@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#09216C">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="myAkuntasi">
+    <meta name="application-name" content="myAkuntasi UMKM">
+    <meta name="msapplication-TileColor" content="#09216C">
+    <title>myAkuntasi UMKM — Sistem Akuntansi Digital</title>
+    <meta name="description" content="myAkuntasi UMKM - Sistem akuntansi digital profesional untuk UMKM Indonesia. Tersedia di browser dan mobile.">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- SheetJS for Excel Export -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+    <!-- Firebase SDK (Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+<!-- ============================================================
+     LOGIN PAGE
+     ============================================================ -->
+<div id="loginPage" class="login-page">
+    <div class="login-bg">
+        <div class="login-shape login-shape-1"></div>
+        <div class="login-shape login-shape-2"></div>
+        <div class="login-shape login-shape-3"></div>
+    </div>
+
+    <div class="login-container">
+        <div class="login-card">
+            <!-- Logo -->
+            <div class="login-logo">
+                <div class="login-logo-icon"><i class="fas fa-chart-pie"></i></div>
+                <h1 class="login-brand">my<span>Akuntasi</span></h1>
+                <p class="login-tagline">Sistem Akuntansi Digital UMKM</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="login-tabs">
+                <button class="login-tab active" data-tab="login" id="tabLogin">Masuk</button>
+                <button class="login-tab" data-tab="register" id="tabRegister">Daftar</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <div class="login-form-container active" id="formLogin">
+                <button class="btn-google" id="btnGoogleLogin">
+                    <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.9 33.1 29.4 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 5.7 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.2-2.7-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.5 15.5 18.8 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 5.7 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-1.8 13.4-4.9l-6.2-5.2C29.2 35.5 26.7 36 24 36c-5.4 0-9.9-3-11.3-7.2l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.7 39.4 44 34 44 24c0-1.3-.2-2.7-.4-3.9z"/></svg>
+                    Masuk dengan Google
+                </button>
+
+                <div class="login-divider"><span>atau masuk dengan email</span></div>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" class="form-control" id="loginEmail" placeholder="contoh@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" class="form-control" id="loginPassword" placeholder="Masukkan password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i> Masuk
+                    </button>
+                </form>
+            </div>
+
+            <!-- REGISTER FORM -->
+            <div class="login-form-container" id="formRegister">
+                <div class="form-group">
+                    <label class="form-label">Tipe Akun</label>
+                    <div class="account-type-selector">
+                        <label class="type-option active" id="typeIndividu">
+                            <input type="radio" name="accountType" value="individu" checked>
+                            <div class="type-card">
+                                <i class="fas fa-user"></i>
+                                <span>Individu</span>
+                            </div>
+                        </label>
+                        <label class="type-option" id="typeBisnis">
+                            <input type="radio" name="accountType" value="bisnis">
+                            <div class="type-card">
+                                <i class="fas fa-building"></i>
+                                <span>Bisnis</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-user"></i> <span id="labelNama">Nama Lengkap</span></label>
+                        <input type="text" class="form-control" id="registerName" placeholder="Masukkan nama" required>
+                    </div>
+                    <div class="form-group bisnis-field" style="display:none">
+                        <label class="form-label"><i class="fas fa-building"></i> Nama Bisnis / UMKM</label>
+                        <input type="text" class="form-control" id="registerBusiness" placeholder="Nama usaha Anda">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" class="form-control" id="registerEmail" placeholder="contoh@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" class="form-control" id="registerPassword" placeholder="Min. 6 karakter" required minlength="6">
+                    </div>
+                    <div class="form-group bisnis-field" style="display:none">
+                        <label class="form-label"><i class="fas fa-id-card"></i> NPWP (Opsional)</label>
+                        <input type="text" class="form-control" id="registerNpwp" placeholder="XX.XXX.XXX.X-XXX.XXX">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-user-plus"></i> Daftar Sekarang
+                    </button>
+                </form>
+
+                <div class="login-divider"><span>atau</span></div>
+                <button class="btn-google" id="btnGoogleRegister">
+                    <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.9 33.1 29.4 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 5.7 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.2-2.7-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.5 15.5 18.8 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 5.7 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-1.8 13.4-4.9l-6.2-5.2C29.2 35.5 26.7 36 24 36c-5.4 0-9.9-3-11.3-7.2l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.7 39.4 44 34 44 24c0-1.3-.2-2.7-.4-3.9z"/></svg>
+                    Daftar dengan Google
+                </button>
+            </div>
+
+            <div class="login-footer">
+                <p>&copy; 2025 myAkuntasi UMKM. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================
+     MAIN APPLICATION
+     ============================================================ -->
+<div id="mainApp" class="main-app" style="display:none;">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-chart-pie"></i></div>
+                <div class="logo-text">
+                    <span class="logo-brand">my<strong>Akuntasi</strong></span>
+                    <span class="logo-sub">UMKM Digital</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-section-label">UTAMA</div>
+        <nav class="sidebar-nav" id="sidebarNav">
+            <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+                <div class="nav-icon"><i class="fas fa-th-large"></i></div>
+                <span class="nav-label">Dashboard</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-section-label">TRANSAKSI</div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item" data-page="pos" id="nav-pos">
+                <div class="nav-icon"><i class="fas fa-cash-register"></i></div>
+                <span class="nav-label">Kasir</span>
+                <span class="nav-badge">POS</span>
+            </a>
+            <a href="#" class="nav-item" data-page="income" id="nav-income">
+                <div class="nav-icon"><i class="fas fa-arrow-down"></i></div>
+                <span class="nav-label">Pemasukan</span>
+            </a>
+            <a href="#" class="nav-item" data-page="expenses" id="nav-expenses">
+                <div class="nav-icon"><i class="fas fa-arrow-up"></i></div>
+                <span class="nav-label">Pengeluaran</span>
+            </a>
+            <a href="#" class="nav-item" data-page="cash" id="nav-cash">
+                <div class="nav-icon"><i class="fas fa-coins"></i></div>
+                <span class="nav-label">Kas</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-section-label">KEUANGAN</div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item" data-page="debt" id="nav-debt">
+                <div class="nav-icon"><i class="fas fa-handshake"></i></div>
+                <span class="nav-label">Hutang & Piutang</span>
+            </a>
+            <a href="#" class="nav-item" data-page="inventory" id="nav-inventory">
+                <div class="nav-icon"><i class="fas fa-boxes-stacked"></i></div>
+                <span class="nav-label">Stok Barang</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-section-label">AKUNTANSI</div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item" data-page="journal" id="nav-journal">
+                <div class="nav-icon"><i class="fas fa-pen-fancy"></i></div>
+                <span class="nav-label">Jurnal Umum</span>
+            </a>
+            <a href="#" class="nav-item" data-page="ledger" id="nav-ledger">
+                <div class="nav-icon"><i class="fas fa-book-open"></i></div>
+                <span class="nav-label">Buku Besar</span>
+            </a>
+            <a href="#" class="nav-item" data-page="accounts" id="nav-accounts">
+                <div class="nav-icon"><i class="fas fa-layer-group"></i></div>
+                <span class="nav-label">Daftar Akun</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-section-label">LAPORAN</div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item" data-page="reports" id="nav-reports">
+                <div class="nav-icon"><i class="fas fa-chart-bar"></i></div>
+                <span class="nav-label">Laporan Keuangan</span>
+            </a>
+            <a href="#" class="nav-item" data-page="tax" id="nav-tax">
+                <div class="nav-icon"><i class="fas fa-receipt"></i></div>
+                <span class="nav-label">Pajak UMKM</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-section-label">TOOLS & LAINNYA</div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item" data-page="calculator" id="nav-calculator">
+                <div class="nav-icon"><i class="fas fa-calculator"></i></div>
+                <span class="nav-label">Kalkulator</span>
+            </a>
+            <a href="#" class="nav-item" data-page="settings" id="nav-settings">
+                <div class="nav-icon"><i class="fas fa-cog"></i></div>
+                <span class="nav-label">Pengaturan</span>
+            </a>
+            <a href="#" class="nav-item" data-page="support" id="nav-support">
+                <div class="nav-icon"><i class="fas fa-headset"></i></div>
+                <span class="nav-label">Bantuan</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-divider"></div>
+            <div class="user-card" id="sidebarUserCard">
+                <div class="user-avatar"><i class="fas fa-user-circle"></i></div>
+                <div class="user-info">
+                    <span class="user-name" id="sidebarUserName">User</span>
+                    <span class="user-role" id="sidebarUserRole">Individu</span>
+                </div>
+                <button class="btn-logout" id="btnLogout" title="Keluar">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- SIDEBAR OVERLAY (Mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="mainContent">
+        <header class="topbar" id="topbar">
+            <div class="topbar-left">
+                <button class="btn-menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="topbar-breadcrumb">
+                    <span class="breadcrumb-home"><i class="fas fa-home"></i></span>
+                    <span class="breadcrumb-separator"><i class="fas fa-chevron-right"></i></span>
+                    <span class="breadcrumb-current" id="pageTitle">Dashboard</span>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="topbar-date" id="currentDate"></div>
+                <div class="topbar-actions">
+                    <!-- Sync Indicator -->
+                    <div class="sync-indicator sync-offline" id="syncIndicator" title="Status Sinkronisasi" onclick="SyncManager && SyncManager.push()">
+                        <span class="sync-pulse"></span>
+                        <i class="fas fa-cloud-slash"></i>
+                        <span class="d-none d-sm-inline">Offline</span>
+                    </div>
+                    <button class="btn-topbar" id="btnExport" title="Download Backup">
+                        <i class="fas fa-cloud-download-alt"></i>
+                        <span class="btn-topbar-label">Backup</span>
+                    </button>
+                    <button class="btn-topbar" id="btnImport" title="Import Data">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span class="btn-topbar-label">Import</span>
+                    </button>
+                    <input type="file" id="importFile" accept=".json" style="display:none">
+                </div>
+            </div>
+        </header>
+
+        <div class="page-container" id="pageContainer">
+            <section class="page active" id="page-dashboard"></section>
+            <section class="page" id="page-pos"></section>
+            <section class="page" id="page-income"></section>
+            <section class="page" id="page-expenses"></section>
+            <section class="page" id="page-cash"></section>
+            <section class="page" id="page-debt"></section>
+            <section class="page" id="page-inventory"></section>
+            <section class="page" id="page-journal"></section>
+            <section class="page" id="page-ledger"></section>
+            <section class="page" id="page-accounts"></section>
+            <section class="page" id="page-reports"></section>
+            <section class="page" id="page-tax"></section>
+            <section class="page" id="page-calculator"></section>
+            <section class="page" id="page-settings"></section>
+            <section class="page" id="page-support"></section>
+        </div>
+    </main>
+</div>
+
+<!-- ===== MOBILE BOTTOM NAV ===== -->
+<nav class="mobile-bottom-nav" id="mobileBottomNav">
+    <a href="#" class="mobile-nav-item active" data-page="dashboard">
+        <i class="fas fa-th-large"></i>
+        <span>Dashboard</span>
+    </a>
+    <a href="#" class="mobile-nav-item" data-page="pos">
+        <i class="fas fa-cash-register"></i>
+        <span>Kasir</span>
+    </a>
+    <a href="#" class="mobile-nav-item" data-page="income">
+        <i class="fas fa-arrow-down"></i>
+        <span>Masuk</span>
+    </a>
+    <a href="#" class="mobile-nav-item" data-page="expenses">
+        <i class="fas fa-arrow-up"></i>
+        <span>Keluar</span>
+    </a>
+    <a href="#" class="mobile-nav-item mobile-nav-more" id="mobileNavMore">
+        <i class="fas fa-bars"></i>
+        <span>Lainnya</span>
+    </a>
+</nav>
+
+<!-- ===== PWA UPDATE BAR ===== -->
+<div class="pwa-update-bar" id="pwuUpdateBar">
+    <div class="pwa-update-text">
+        <i class="fas fa-star"></i>
+        Versi terbaru myAkuntasi tersedia!
+    </div>
+    <div class="pwa-update-actions">
+        <button class="pwa-btn-dismiss" id="btnPwaDismiss">Nanti</button>
+        <button class="pwa-btn-update" id="btnPwaUpdate"><i class="fas fa-download"></i> Update Sekarang</button>
+    </div>
+</div>
+
+<!-- ===== MODAL ===== -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+        <div class="modal-header">
+            <h3 class="modal-title" id="modalTitle">Modal</h3>
+            <button class="modal-close" id="modalClose" aria-label="Close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-footer" id="modalFooter"></div>
+    </div>
+</div>
+
+<!-- ===== CONFIRM DIALOG ===== -->
+<div class="modal-overlay" id="confirmOverlay">
+    <div class="modal modal-sm" id="confirmModal">
+        <div class="modal-header modal-header-danger">
+            <h3 class="modal-title"><i class="fas fa-exclamation-triangle"></i> Konfirmasi</h3>
+            <button class="modal-close" id="confirmClose" aria-label="Close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body"><p id="confirmMessage">Apakah Anda yakin?</p></div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" id="confirmCancel">Batal</button>
+            <button class="btn btn-danger" id="confirmOk">Hapus</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== TOAST CONTAINER ===== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ===== LOADING SCREEN ===== -->
+<div class="loading-screen" id="loadingScreen">
+    <div class="loading-content">
+        <div class="loading-logo"><i class="fas fa-chart-pie"></i></div>
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Memuat myAkuntasi UMKM...</p>
+    </div>
+</div>
+
+<!-- ===== SCRIPTS ===== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="js/db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/income.js"></script>
+<script src="js/expenses.js"></script>
+<script src="js/cash.js"></script>
+<script src="js/debt.js"></script>
+<script src="js/inventory.js"></script>
+<script src="js/accounts.js"></script>
+<script src="js/journal.js"></script>
+<script src="js/ledger.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/tax.js"></script>
+<script src="js/calculator.js"></script>
+<script src="js/support.js"></script>
+<script src="js/pos.js"></script>
+<script src="js/backup.js"></script>
+<script src="js/sync.js"></script>
+
+<script>
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').then(reg => {
+            console.log('[SW] Registered:', reg.scope);
+            reg.addEventListener('updatefound', () => {
+                const newWorker = reg.installing;
+                if (!newWorker) return;
+                newWorker.addEventListener('statechange', () => {
+                    if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                        const bar = document.getElementById('pwuUpdateBar');
+                        if (bar) bar.classList.add('show');
+                    }
+                });
+            });
+        }).catch(err => console.warn('[SW] Registration failed:', err));
+    }
+
+    // PWA update handlers
+    document.getElementById('btnPwaUpdate')?.addEventListener('click', () => {
+        navigator.serviceWorker.getRegistration().then(reg => {
+            if (reg && reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+        });
+        window.location.reload();
+    });
+    document.getElementById('btnPwaDismiss')?.addEventListener('click', () => {
+        document.getElementById('pwuUpdateBar').classList.remove('show');
+    });
+
+    // Topbar backup button → AutoBackup download
+    document.getElementById('btnExport')?.addEventListener('click', () => {
+        if (typeof AutoBackup !== 'undefined') AutoBackup.downloadBackup();
+        else if (typeof App !== 'undefined') App.exportData();
+    });
+});
+
+// Hook into post-login to initialize AutoBackup + SyncManager
+const _origShowApp = typeof App !== 'undefined' && App.showApp;
+document.addEventListener('app:loggedIn', async () => {
+    if (typeof AutoBackup !== 'undefined') AutoBackup.init();
+    if (typeof SyncManager !== 'undefined') SyncManager.init();
+});
+</script>
+</body>
+</html>
