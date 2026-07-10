@@ -850,3 +850,27 @@ textarea.form-control{resize:vertical;min-height:80px;}
     .pwa-update-bar{padding:10px 14px;flex-direction:column;align-items:flex-start;gap:8px;}
     .pwa-update-actions{width:100%;justify-content:flex-end;}
 }
+
+/* ---------- 27. UX POLISH & DEPLOY SAFETY ---------- */
+:focus-visible{outline:3px solid rgba(81,148,255,0.45);outline-offset:3px;}
+.btn:focus-visible,.btn-topbar:focus-visible,.nav-item:focus-visible,.mobile-nav-item:focus-visible,.form-control:focus-visible{outline-color:var(--primary-light);}
+.login-card,.card,.summary-card{backdrop-filter:saturate(120%);}
+.form-control{min-height:42px;}
+textarea.form-control{min-height:88px;resize:vertical;}
+.page-container{width:100%;max-width:1440px;margin:0 auto;}
+.login-page:not([style*="display: none"]) ~ .mobile-bottom-nav{display:none!important;}
+.main-app[style*="display:none"] ~ .mobile-bottom-nav{display:none!important;}
+.table-container{border-radius:var(--radius-md);}
+.table th{position:sticky;top:0;z-index:1;}
+@media(max-width:768px){
+    .topbar{gap:8px;}
+    .topbar-left,.topbar-right{min-width:0;}
+    .topbar-actions{gap:4px;}
+    .btn-topbar{min-width:38px;min-height:38px;}
+    .login-page{align-items:flex-start;padding-top:calc(20px + env(safe-area-inset-top));overflow-y:auto;}
+    .login-card{box-shadow:0 16px 48px rgba(4,15,53,0.22);}
+    .sidebar{width:min(86vw,320px);}
+}
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:0.01ms!important;}
+}
