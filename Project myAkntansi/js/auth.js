@@ -110,7 +110,7 @@ const Auth = {
             if (user && user.password === this.hashPassword(password)) {
                 this.login(user);
                 this.showApp();
-                App.init();
+                App.init().then(() => document.dispatchEvent(new CustomEvent('app:loggedIn')));
             } else if (user) {
                 this.showLoginError('Password salah!');
             } else {
@@ -160,7 +160,7 @@ const Auth = {
 
             this.login(profile);
             this.showApp();
-            App.init();
+            App.init().then(() => document.dispatchEvent(new CustomEvent('app:loggedIn')));
         });
 
         // Google login simulation
@@ -236,7 +236,7 @@ const Auth = {
                     modalOverlay.classList.remove('show');
                     this.login(user);
                     this.showApp();
-                    App.init();
+                    App.init().then(() => document.dispatchEvent(new CustomEvent('app:loggedIn')));
                 }
             });
         });
@@ -274,7 +274,7 @@ const Auth = {
 
         this.login(profile);
         this.showApp();
-        App.init();
+        App.init().then(() => document.dispatchEvent(new CustomEvent('app:loggedIn')));
     },
 
     esc(str) {

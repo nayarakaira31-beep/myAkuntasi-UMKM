@@ -443,14 +443,12 @@
         if (typeof AutoBackup !== 'undefined') AutoBackup.downloadBackup();
         else if (typeof App !== 'undefined') App.exportData();
     });
-});
 
-// Hook into post-login to initialize AutoBackup + SyncManager
-const _origShowApp = typeof App !== 'undefined' && App.showApp;
-document.addEventListener('app:loggedIn', async () => {
-    if (typeof AutoBackup !== 'undefined') AutoBackup.init();
-    if (typeof SyncManager !== 'undefined') SyncManager.init();
-});
+    // Initialize post-login services for both restored and fresh sessions.
+    document.addEventListener('app:loggedIn', async () => {
+        if (typeof AutoBackup !== 'undefined') AutoBackup.init();
+        if (typeof SyncManager !== 'undefined') SyncManager.init();
+    });
 </script>
 </body>
 </html>
